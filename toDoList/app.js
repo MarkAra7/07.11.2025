@@ -1,34 +1,43 @@
 const inputBlock = document.getElementById('name')
 const submitButton = document.getElementById('submitButton')
-
+const fragment = document.getElementById('toDoList');
 
 submitButton.addEventListener('click' ,handleAddClick);
-deleteButton=null;
-let id =0;
+
 function handleAddClick(){
-    const fragment = document.getElementById('toDoList');
+    
     const li = fragment.appendChild(document.createElement("li"));
+
     const button =fragment.appendChild(document.createElement("button"))
-    li.id=id.toString()
-    button.className='dele'
-    li.textContent = inputBlock.value;
-    button.type='submit'
-    button.textContent='delete'
-    button.value=id
-    id++;
+    fragment.appendChild(document.createElement("br"))
+    const label =fragment.appendChild(document.createElement("label"))
+    const checkbox =fragment.appendChild(document.createElement("input"))
+    fragment.appendChild(document.createElement("br"))
+    checkbox.type="checkbox";
+    checkbox.name='checkbox';
+    label.for="checkbox";
+    label.textContent="DONE"
     document.body.appendChild(fragment);
-    deleteButton = document.getElementsByClassName('dele')
-    deleteButton.addEventListener('click' ,handleDeleteClick);
-    console.log("READY")
+    li.textContent=inputBlock.value;
+    button.textContent='X';
+    button.addEventListener('click' ,function(){
+        fragment.removeChild(li)
+        fragment.removeChild(button)
+    });
+
+     checkbox.addEventListener('change' ,function(){
+        
+        if(checkbox.checked){
+       
+        li.className="done"
+        }else{
+        li.className="none"
+
+        }
+        
+        
+    });
+    console.log("READY")    
 }
 
-function handleDeleteClick(){
-const fragment = document.getElementById('toDoList');
-const child = document.getElementById(parseInt(deleteButton.value));
-const throwawayNode = fragment.removeChild(child);
-const throwAw = fragment.removeChild(deleteButton);
 
-if(throwawayNode && throwAw){
-    console.log("DELETED")
-}
-}
